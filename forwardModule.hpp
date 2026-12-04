@@ -2,6 +2,8 @@
 
 #include<iostream>
 #include<stdexcept>
+#include<cmath>
+
 struct Dual{
 	double x,w;
 
@@ -38,4 +40,38 @@ struct Dual{
 		}
 		return c;
 	}
+
+	static Dual sinD(Dual a){
+		Dual c;
+		c.x = std::sin(a.x);
+		c.w = (std::cos(a.x))*a.w;
+		return c;
+	}
+
+	static Dual cosD(Dual a){
+		Dual c;
+		c.x = std::cos(a.x);
+		c.w = -1*(std::sin(a.x))*a.w;
+		return c;
+	}
+
+	static Dual logD(Dual a){
+		Dual c;
+		if(a.x != 0 || a.w > 0){
+			c.x = std::log(a.x);
+			c.w = a.w/a.x;
+		}else{
+			throw std::invalid_argument("Error: Division by zero.");
+		}
+		return c;
+	}
+
+	static  Dual eD(Dual a){
+		Dual c;
+		c.x = std::exp(a.x);
+		c.w = a.w*c.x;
+		return c;
+	}
+
+
 };
